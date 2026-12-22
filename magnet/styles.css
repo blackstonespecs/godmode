@@ -1101,11 +1101,12 @@ button {
 }
 
 .book-cover.corruption {
-  filter: grayscale(1);
-
-  border-color: var(--gray-dark);
-
-  color: var(--gray);
+  background:
+    linear-gradient(
+      145deg,
+      #0e1508,
+      #17210d
+    );
 }
 
 .book-info {
