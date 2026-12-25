@@ -13,9 +13,8 @@ async function unlock(){
   let pt;
   try{pt=await crypto.subtle.decrypt({name:'AES-GCM',iv:dec(window.__iv)},key,dec(window.__payload));}
   catch(e){msg.textContent='Wrong password.';return;}
-  const url=URL.createObjectURL(new Blob([pt],{type:'text/html'}));
-  msg.innerHTML='Decrypted. <a href="'+url+'">Tap to open terminal</a>';
-  location.href=url;
+  const text=new TextDecoder().decode(pt);
+  document.open();document.write(text);document.close();
  }catch(e){msg.textContent='Decryption unavailable on this device/browser.';}
 }
 document.addEventListener('DOMContentLoaded',()=>{
